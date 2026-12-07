@@ -1903,6 +1903,10 @@ function breakRowHtml_(label, periodCode, timeText, isNow, week, todayCol) {
       '" data-period="' + periodCode + '" data-free="1">' +
       (duty ? '<span class="duty">' + esc(duty) + '</span>' : '') +
       (rec ? '<span class="note-mark">' + esc((rec.memo || rec.progress || '').split('\n')[0]) + '</span>' : '') +
+      (date ? sharedAt(date, periodCode).map(sr =>
+        '<span class="share-chip" data-rid="' + esc(sr.id) + '" data-date="' + esc(sr.date) +
+        '" data-period="' + esc(sr.period) + '" title="전체 안내 · ' + esc(sr.author || '') + '">' +
+        esc(shareText(sr)) + '</span>').join('') : '') +
       '</td>';
   });
   return html + '</tr>';
